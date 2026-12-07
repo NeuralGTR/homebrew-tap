@@ -2,7 +2,7 @@
 
 ```bash
 brew install neuralgtr/tap/ngtr              # ngtr: NeuralGTR Code in a terminal
-brew install --cask neuralgtr/tap/neuralgtr  # NeuralGTR for Mac (once the first release is out)
+brew install --cask neuralgtr/tap/neuralgtr  # NeuralGTR for Mac
 ```
 
 The formula and cask are kept in the main repository, in
