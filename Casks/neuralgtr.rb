@@ -4,9 +4,9 @@
 cask "neuralgtr" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.5.0"
-  sha256 arm:   "f002944c7b923c12a6e27b2fb2556c79665927237f94218742b746abbbef6c48",
-         intel: "2945e34ccef2a936de2a6d40ec178aec3d69d5493794669540ff3ccf183d40ee"
+  version "0.6.1"
+  sha256 arm:   "b489b05b8da59744fd057783a5603c082c54bc45b8302d06562b4e89852648e3",
+         intel: "b64da2053ec83f2775f3606d58de24af26dec32983ac77cf4b51ca104b558fba"
 
   url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-darwin-#{arch}-#{version}.zip",
       verified: "github.com/NeuralGTR/NeuralGTR/"
