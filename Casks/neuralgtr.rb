@@ -8,8 +8,7 @@ cask "neuralgtr" do
   sha256 arm:   "b489b05b8da59744fd057783a5603c082c54bc45b8302d06562b4e89852648e3",
          intel: "b64da2053ec83f2775f3606d58de24af26dec32983ac77cf4b51ca104b558fba"
 
-  url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-darwin-#{arch}-#{version}.zip",
-      verified: "github.com/NeuralGTR/NeuralGTR/"
+  url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-darwin-#{arch}-#{version}.zip"
   name "NeuralGTR"
   desc "Private AI workspace for local models and any other model"
   homepage "https://neuralgtr.com/"
