@@ -1,14 +1,14 @@
-# The NeuralGTR Mac app from its GitHub release, for the NeuralGTR/homebrew-tap repository
-# (docs/product/desktop.md#homebrew). scripts/homebrew.mjs sets version and sha256 at each release: the SHA-256 of
-# each processor's notarized zip (`arch`, `sha256 arm:, intel:`).
+# The native Mac app from its GitHub release, for the NeuralGTR/homebrew-tap repository
+# (docs/product/desktop-core.md#homebrew-and-winget). desktop/scripts/homebrew.mjs takes this one for a release that
+# has the native app, and writes the version and both sums.
 cask "neuralgtr" do
-  arch arm: "arm64", intel: "x64"
+  arch arm: "aarch64", intel: "x86_64"
 
-  version "0.6.1"
-  sha256 arm:   "b489b05b8da59744fd057783a5603c082c54bc45b8302d06562b4e89852648e3",
-         intel: "b64da2053ec83f2775f3606d58de24af26dec32983ac77cf4b51ca104b558fba"
+  version "0.7.0"
+  sha256 arm:   "011b84d555bb7f081d3d33990db81a575b96accde5046a682a3f57b8cfc79c89",
+         intel: "671b7fddf6afb12065f95b422f023258809ffa85fca45a9779a7ae16acee9c99"
 
-  url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-darwin-#{arch}-#{version}.zip"
+  url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-#{version}-macos-#{arch}.zip"
   name "NeuralGTR"
   desc "Private AI workspace for local models and any other model"
   homepage "https://neuralgtr.com/"
@@ -18,17 +18,21 @@ cask "neuralgtr" do
     strategy :github_latest
   end
 
-  # The app updates itself (Squirrel.Mac, docs/product/desktop.md#updates), so `brew upgrade` leaves it alone unless
-  # asked with --greedy, and Homebrew doesn't fight the app's own updates.
+  # The app updates itself, so `brew upgrade` leaves it alone unless asked with --greedy.
   auto_updates true
   depends_on macos: :ventura
 
   app "NeuralGTR.app"
 
+  # Not the earlier app's data, which is the user's only copy until they brought it over.
   zap trash: [
-    "~/Library/Application Support/NeuralGTR",
-    "~/Library/Logs/NeuralGTR",
-    "~/Library/Preferences/com.neuralgtr.desktop.plist",
-    "~/Library/Saved Application State/com.neuralgtr.desktop.savedState",
+    "~/Library/Application Support/NeuralGTR Native",
+    "~/Library/Preferences/com.neuralgtr.native.plist",
+    "~/Library/Saved Application State/com.neuralgtr.native.savedState",
   ]
+
+  caveats <<~EOS
+    This is the new NeuralGTR. Chats of the earlier app aren't deleted, and it brings them over when you ask it to:
+      https://neuralgtr.com/docs/moving
+  EOS
 end
