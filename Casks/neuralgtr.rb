@@ -1,12 +1,12 @@
 # The native Mac app from its GitHub release, for the NeuralGTR/homebrew-tap repository
-# (docs/product/desktop-core.md#homebrew-and-winget). desktop/scripts/homebrew.mjs takes this one for a release that
+# (docs/product/desktop.md#homebrew). desktop/scripts/homebrew.mjs takes this one for a release that
 # has the native app, and writes the version and both sums.
 cask "neuralgtr" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.7.0"
-  sha256 arm:   "011b84d555bb7f081d3d33990db81a575b96accde5046a682a3f57b8cfc79c89",
-         intel: "671b7fddf6afb12065f95b422f023258809ffa85fca45a9779a7ae16acee9c99"
+  version "0.7.1"
+  sha256 arm:   "434dd4f47016783a0a7329c55dfa761897b529cbf83aca63bc7caac21a6d48eb",
+         intel: "a53fec59d914728e92772def067c2edcf7a7e6b450e5b5eddcac5dc7122e3d8e"
 
   url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-#{version}-macos-#{arch}.zip"
   name "NeuralGTR"
@@ -26,6 +26,7 @@ cask "neuralgtr" do
 
   # Not the earlier app's data, which is the user's only copy until they brought it over.
   zap trash: [
+    "~/Library/Application Support/NeuralGTR Desktop",
     "~/Library/Application Support/NeuralGTR Native",
     "~/Library/Preferences/com.neuralgtr.native.plist",
     "~/Library/Saved Application State/com.neuralgtr.native.savedState",
