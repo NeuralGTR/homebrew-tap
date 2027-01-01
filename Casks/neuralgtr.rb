@@ -4,9 +4,9 @@
 cask "neuralgtr" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.7.1"
-  sha256 arm:   "434dd4f47016783a0a7329c55dfa761897b529cbf83aca63bc7caac21a6d48eb",
-         intel: "a53fec59d914728e92772def067c2edcf7a7e6b450e5b5eddcac5dc7122e3d8e"
+  version "0.8.0"
+  sha256 arm:   "bfb7fa17b5a1b54764a93e4c3594af997df94d503c820bd2b847a008ded39e21",
+         intel: "e2325d9d2a04183ffaf308a8d36f1f8a925e83bd970a007348616a14b092440f"
 
   url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-#{version}-macos-#{arch}.zip"
   name "NeuralGTR"
@@ -24,16 +24,11 @@ cask "neuralgtr" do
 
   app "NeuralGTR.app"
 
-  # Not the earlier app's data, which is the user's only copy until they brought it over.
+  # Not "NeuralGTR" beside them: the data of the app before 0.7.0, which is the user's only copy.
   zap trash: [
     "~/Library/Application Support/NeuralGTR Desktop",
     "~/Library/Application Support/NeuralGTR Native",
     "~/Library/Preferences/com.neuralgtr.native.plist",
     "~/Library/Saved Application State/com.neuralgtr.native.savedState",
   ]
-
-  caveats <<~EOS
-    This is the new NeuralGTR. Chats of the earlier app aren't deleted, and it brings them over when you ask it to:
-      https://neuralgtr.com/docs/moving
-  EOS
 end
