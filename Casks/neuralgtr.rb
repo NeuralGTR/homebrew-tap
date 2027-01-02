@@ -4,9 +4,9 @@
 cask "neuralgtr" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.8.1"
-  sha256 arm:   "2d4eea2f78ee7140e9af45f28ea485939ff437294e22bae857075e4165535173",
-         intel: "58fc7b7d837d2e63e8b2690d682d6036e72fbed95c9316245c8bbffe7ece06b3"
+  version "0.8.2"
+  sha256 arm:   "760e764944fccef14616d6d0de8161ed7804f181d91e1d6e8a7b8c6945a8fce5",
+         intel: "8fefe703caf29db83ffe6d3268ece4f7aa97af2159ebd578e9993967e2d43787"
 
   url "https://github.com/NeuralGTR/NeuralGTR/releases/download/v#{version}/NeuralGTR-#{version}-macos-#{arch}.zip"
   name "NeuralGTR"

@@ -3,8 +3,8 @@
 class Ngtr < Formula
   desc "NeuralGTR Code in your terminal: a coding agent for any model"
   homepage "https://neuralgtr.com/"
-  url "https://registry.npmjs.org/@neuralgtr/ngtr/-/ngtr-0.8.1.tgz"
-  sha256 "72097eb93c483233a391329269c0e4174452c1da683222060c5fb37d763df200"
+  url "https://registry.npmjs.org/@neuralgtr/ngtr/-/ngtr-0.8.2.tgz"
+  sha256 "419f3c4acef57443904143a158abfb9ed968d8adfa0f4d906612f7c4b7084266"
   license "AGPL-3.0-only"
 
   depends_on "node"
